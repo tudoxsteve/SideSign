@@ -23,24 +23,47 @@ public struct SideSignHeaders: Codable, Sendable, Equatable {
         self.developerServices = developerServices
     }
 
-    public struct GrandSlam: Codable, Sendable, Equatable {
+public struct GrandSlam: Codable, Sendable, Equatable {
         public var service: String
         public var headerVersion: String
         public var authApp: String
         public var userAgent: String
-        public var clientAppName: String = "Xcode"
-        public var clientBundleID: String = "com.apple.dt.Xcode"
+        public var clientAppName: String
+        public var clientBundleID: String
 
         public init(
             service: String = Constants.GrandSlam.service,
             headerVersion: String = Constants.GrandSlam.headerVersion,
             authApp: String = Constants.GrandSlam.authApp,
-            userAgent: String = Constants.GrandSlam.userAgent
+            userAgent: String = Constants.GrandSlam.userAgent,
+            clientAppName: String = "Xcode",
+            clientBundleID: String = "com.apple.dt.Xcode"
         ) {
             self.service = service
             self.headerVersion = headerVersion
             self.authApp = authApp
             self.userAgent = userAgent
+            self.clientAppName = clientAppName
+            self.clientBundleID = clientBundleID
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case service
+            case headerVersion
+            case authApp
+            case userAgent
+            case clientAppName
+            case clientBundleID
+        }
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            self.service = try container.decode(String.self, forKey: .service)
+            self.headerVersion = try container.decode(String.self, forKey: .headerVersion)
+            self.authApp = try container.decode(String.self, forKey: .authApp)
+            self.userAgent = try container.decode(String.self, forKey: .userAgent)
+            self.clientAppName = try container.decodeIfPresent(String.self, forKey: .clientAppName) ?? "Xcode"
+            self.clientBundleID = try container.decodeIfPresent(String.self, forKey: .clientBundleID) ?? "com.apple.dt.Xcode"
         }
     }
 
