@@ -28,6 +28,8 @@ public struct SideSignHeaders: Codable, Sendable, Equatable {
         public var headerVersion: String
         public var authApp: String
         public var userAgent: String
+        public var clientAppName: String = "Xcode"
+        public var clientBundleID: String = "com.apple.dt.Xcode"
 
         public init(
             service: String = Constants.GrandSlam.service,
